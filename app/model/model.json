@@ -1,0 +1,138 @@
+{
+  "modelVersion": "0.9-draft",
+  "language": "en",
+  "note": "Layer 1 of the UX debt tool: the model as data. Words, questions and options of process model 0.9 (draft), as on board 0.9b and model picture v9. Entwurf 3 replaces this file. The block 'ui' holds words that are NOT model words; they are open for decision (W-6).",
+  "kernel": "As a designer, when you notice something in the experience that keeps hurting users but isn't yours to fix, this helps you name it, find who can decide, and keep track until something happens.",
+  "markings": ["observed", "suspected", "to ask"],
+  "situation": {
+    "n": 1,
+    "title": "Situation",
+    "line": "How decisions are made where you work.",
+    "fields": [
+      { "id": "decides", "q": "Who actually decides?" },
+      { "id": "reaches", "q": "Through whom does something reach them?" }
+    ]
+  },
+  "findings": {
+    "n": 2,
+    "title": "Findings",
+    "line": "What you noticed. One line each.",
+    "fields": [
+      { "id": "what", "q": "What did you notice?" },
+      { "id": "where", "q": "Where in the product?" },
+      { "id": "source", "q": "How do you know?" }
+    ]
+  },
+  "sort": {
+    "title": "Sort",
+    "line": "Together these are your inventory: what you keep.",
+    "outcomes": [
+      { "id": "becomes a debt item", "kind": "main" },
+      { "id": "joins an existing one", "kind": "main" },
+      { "id": "stays a finding", "kind": "main" },
+      { "id": "passed on", "kind": "other" },
+      { "id": "fixed individually", "kind": "other" },
+      { "id": "fixed in passing", "kind": "other" },
+      { "id": "discarded", "kind": "other" }
+    ]
+  },
+  "debtItem": {
+    "n": 3,
+    "title": "Debt item",
+    "line": "A finding with three things named.",
+    "findingLabel": "The finding",
+    "fields": [
+      { "id": "shouldBe", "q": "What should it be like, and who says so?", "hint": "How it should be for users, not how to build it." },
+      { "id": "costUsers", "q": "What does it cost users?", "hint": "Who is affected, and what does it cost them?" },
+      { "id": "cause", "q": "What probably causes it?" }
+    ],
+    "missing": "If one is missing, it stays a finding. That is a valid result."
+  },
+  "switch": {
+    "n": 4,
+    "title": "Switch",
+    "line": "For this item: who decides, and who needs to be on board?",
+    "fields": [
+      { "id": "decidesFormally", "q": "Who decides formally?" },
+      { "id": "onBoard", "q": "Who needs to be on board for it to happen?", "hint": "Including informal." }
+    ]
+  },
+  "options": {
+    "n": 5,
+    "title": "Options",
+    "line": "Four ways to act. Pick one, and say why. The reason goes into History.",
+    "aid": "This is a thinking aid, not a rule.",
+    "list": [
+      { "id": "tackle it yourself", "line": "You decide, and the people you need are on board." },
+      { "id": "make it decidable", "line": "Others decide." },
+      { "id": "defer deliberately", "line": "Not now, and you can say why." },
+      { "id": "change the situation", "line": "Nobody you need is on board, or one obstacle blocks several items." }
+    ]
+  },
+  "history": {
+    "n": 6,
+    "title": "History",
+    "line": "Whichever you pick becomes one line on the card.",
+    "note": "Nothing is deleted.",
+    "lookAgainLabel": "Look again",
+    "lookAgain": [
+      { "id": "next review", "default": true },
+      { "id": "on trigger" },
+      { "id": "on date" }
+    ],
+    "waiting": { "defer deliberately": "parked" }
+  },
+  "inventory": {
+    "title": "Inventory",
+    "columns": [
+      { "id": "findings", "title": "Findings", "line": "What you noticed. One line each." },
+      { "id": "open", "title": "Debt items, open", "line": "A finding with three things named." },
+      { "id": "waiting", "title": "Waiting", "line": "Everything that waits has a reason and a date to look again." },
+      { "id": "closed", "title": "Closed", "line": "Out of your hands, with a reason. It stays in the inventory." }
+    ]
+  },
+  "ui": {
+    "toolName": "UX debt tool",
+    "preview": "research preview",
+    "fromTheTool": "From the tool:",
+    "privacy": "What you say in this chat is processed by the AI service. Describe people by role, not by name. Leave out customer data and anything confidential. An invented case works too.",
+    "yourWords": "your words",
+    "suggestedWording": "Suggested wording",
+    "useThis": "Use this",
+    "keepMine": "Keep mine",
+    "open": "open",
+    "notMarked": "not marked yet",
+    "notSortedYet": "not sorted yet",
+    "stillAFinding": "still a finding",
+    "noOptionYet": "no option yet",
+    "sortQuestion": "What happens with this finding?",
+    "otherOutcomes": "It is a bug, a request or already fixed",
+    "joinWhich": "Which debt item does it join?",
+    "noDebtItemsYet": "There is no debt item yet.",
+    "pickThisOption": "Pick this option",
+    "pickFirst": "Choose one of the four first.",
+    "sayInChat": "Say it in the chat.",
+    "sayWhyInChat": "Now say why in the chat. Your reason goes into History.",
+    "threeThingsInChat": "Name the open things in the chat, one at a time.",
+    "openInventory": "Open inventory",
+    "openCard": "Open card",
+    "finding": "Finding",
+    "ofThreeNamed": "of 3 things named",
+    "backToCard": "Back to the card",
+    "evidence": "What shows it",
+    "evidenceFrom": "from the finding of",
+    "nothingHere": "Nothing here yet.",
+    "decidedByClick": "You decide here. The assistant cannot press these buttons.",
+    "notKept": "Not kept",
+    "chooseAgain": "Choose again",
+    "yourWordsWere": "Your words were:",
+    "wordingAccepted": "wording suggested by the tool, accepted by you",
+    "sortedAs": "Sorted:",
+    "changeSorting": "You can change this until something is written on the card.",
+    "close": "Back to the chat",
+    "inventoryOf": "items",
+    "andMore": "more in the inventory",
+    "reasonOpen": "reason open",
+    "technical": "Technical details (for testing)"
+  }
+}

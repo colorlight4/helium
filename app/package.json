@@ -1,0 +1,31 @@
+{
+  "name": "ux-debt-tool",
+  "version": "0.1.0",
+  "description": "UX debt tool, research preview: MCP server with a card view (MCP App) for process model 0.9 (draft).",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/rules.test.js test/protocol.test.mjs test/view.test.mjs",
+    "test:rules": "node --test test/rules.test.js",
+    "test:server": "node build.mjs && node --test test/protocol.test.mjs",
+    "test:view": "node build.mjs && node --test test/view.test.mjs",
+    "pack": "node build.mjs && mcpb pack bundle ux-debt-tool-$npm_package_version.mcpb",
+    "shots": "node build.mjs && node test/shot.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0"
+  }
+}

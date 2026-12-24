@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test host</title>
+<style>
+  html { background: #f3efe6; color: #201d18; font-family: Georgia, serif; }
+  html[data-theme="dark"] { background: #171614; color: #f3efe8; }
+  body { margin: 0; }
+  #chat { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .turn { margin-bottom: 18px; }
+  .said { font: 12px/1.6 ui-monospace, monospace; opacity: .7; margin-bottom: 4px; }
+  iframe.card { width: 100%; height: 40px; border: 1px solid #b3ab9c; border-radius: 12px; display: block; background: #fffdf8; }
+  html[data-theme="dark"] iframe.card { border-color: #6a655d; background: #22201e; }
+  iframe.card.full { position: fixed; inset: 0; width: 100vw; height: 100vh !important; border: 0; border-radius: 0; z-index: 10; }
+</style>
+</head>
+<body>
+<div id="chat"></div>
+<script src="host.bundle.js"></script>
+</body>
+</html>

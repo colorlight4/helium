@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switch and options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3266ad}a:hover{color:#1f4a85}
+</style>
+</helmet>
+<div style="width: 800px; height: 860px; box-sizing: border-box; background: #ffffff; font-family: 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif; color: #1a1a1a; padding: 32px 36px; display: flex; flex-direction: column; gap: 18px">
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+    <div style="font-size: 20px; font-weight: 700">Mandatory account</div>
+    <div style="font-size: 13px; color: #595959">Debt item · no option yet</div>
+  </div>
+
+  <div style="border: 3px solid #313131; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 28px; height: 28px; border-radius: 50%; background: #313131; color: #ffffff; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">4</span>
+      <span style="font-size: 17px; font-weight: 700">Switch</span>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: flex-start">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; font-weight: 700">Who decides formally?</div>
+        <div style="font-size: 14px; line-height: 1.45">Mira. She owns the roadmap.</div>
+      </div>
+      <div style="flex-shrink: 0; font-size: 12px; border: 1.5px solid #313131; border-radius: 999px; padding: 2px 10px">observed</div>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid #e0e0e0; padding-top: 10px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; font-weight: 700">Who needs to be on board for it to happen? Including informal.</div>
+        <div style="font-size: 14px; line-height: 1.45">Jonas. Rules about how we sell are his call. The way to him is through Mira.</div>
+      </div>
+      <div style="flex-shrink: 0; font-size: 12px; border: 1.5px dashed #313131; border-radius: 999px; padding: 2px 10px">suspected</div>
+    </div>
+    <div style="font-size: 12px; color: #595959">Your situation feeds the switch: “Who actually decides?” was answered there on 20 Nov.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 28px; height: 28px; border-radius: 50%; background: #313131; color: #ffffff; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">5</span>
+      <span style="font-size: 17px; font-weight: 700">Options</span>
+      <span style="font-size: 13px; color: #595959">Four ways to act. Pick one, and say why.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <label style="min-height: 44px; display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #b0b0b0; border-radius: 12px; padding: 10px 12px; cursor: pointer">
+        <input type="radio" name="option" value="tackle" style="margin: 3px 0 0 0; width: 16px; height: 16px; accent-color: #313131">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">tackle it yourself</span><span style="font-size: 13px; color: #595959; line-height: 1.4">You decide, and the people you need are on board.</span></span>
+      </label>
+      <label style="min-height: 44px; display: flex; gap: 10px; align-items: flex-start; border: 3px solid #313131; border-radius: 12px; padding: 8.5px 10.5px; cursor: pointer">
+        <input type="radio" name="option" value="decidable" checked style="margin: 3px 0 0 0; width: 16px; height: 16px; accent-color: #313131">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">make it decidable</span><span style="font-size: 13px; color: #595959; line-height: 1.4">Others decide.</span></span>
+      </label>
+      <label style="min-height: 44px; display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #b0b0b0; border-radius: 12px; padding: 10px 12px; cursor: pointer">
+        <input type="radio" name="option" value="defer" style="margin: 3px 0 0 0; width: 16px; height: 16px; accent-color: #313131">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">defer deliberately</span><span style="font-size: 13px; color: #595959; line-height: 1.4">Not now, and you can say why.</span></span>
+      </label>
+      <label style="min-height: 44px; display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #b0b0b0; border-radius: 12px; padding: 10px 12px; cursor: pointer">
+        <input type="radio" name="option" value="situation" style="margin: 3px 0 0 0; width: 16px; height: 16px; accent-color: #313131">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">change the situation</span><span style="font-size: 13px; color: #595959; line-height: 1.4">Nobody you need is on board, or one obstacle blocks several items.</span></span>
+      </label>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #24518f; background: #eaf1fa; border-radius: 10px; padding: 8px 12px">
+      <div style="font-weight: 700; flex-shrink: 0">From the tool</div>
+      <div>You asked what the thinking aid says for your answers: “Others decide” points to make it decidable. It is a thinking aid, not a rule. You pick.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e0e0e0; padding-top: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <label for="reason" style="font-size: 13px; font-weight: 700">Why this option? The reason goes into History.</label>
+      <textarea id="reason" rows="2" style="font: inherit; font-size: 14px; line-height: 1.45; color: #1a1a1a; border: 1.5px solid #b0b0b0; border-radius: 10px; padding: 8px 10px; resize: none">Removing the account is Jonas’s call. January planning is the moment.</textarea>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <span style="font-size: 13px; font-weight: 700">Look again</span>
+      <button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; color: #ffffff; background: #313131; border: 1.5px solid #313131; border-radius: 10px; cursor: pointer">next review</button>
+      <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; color: #1a1a1a; background: #ffffff; border: 1.5px solid #b0b0b0; border-radius: 10px; cursor: pointer">on trigger</button>
+      <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; color: #1a1a1a; background: #ffffff; border: 1.5px solid #b0b0b0; border-radius: 10px; cursor: pointer">on date</button>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto">
+    <div style="font-size: 13px; color: #595959; line-height: 1.4">Whichever you pick becomes one line on the card. Nothing is deleted.</div>
+    <div style="display: flex; gap: 10px; flex-shrink: 0">
+      <button type="button" style="min-height: 44px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 600; color: #1a1a1a; background: #ffffff; border: 1.5px solid #313131; border-radius: 10px; cursor: pointer">Draft decision brief</button>
+      <button type="button" style="min-height: 44px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 600; color: #ffffff; background: #313131; border: 1.5px solid #313131; border-radius: 10px; cursor: pointer">Add to history</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

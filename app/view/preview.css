@@ -1,0 +1,24 @@
+/* Preview only: the frame around the card that stands in for the chat app. */
+/* A page that shows the preview can set the look with data-theme; without it the system setting counts. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+body { background: light-dark(#f7f7f7, #161615); }
+.pv { max-width: 760px; margin: 0 auto; padding: 14px 14px 40px; }
+.pv.full { max-width: none; padding: 0; }
+.pv-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; margin-bottom: 12px; border: 1px dashed var(--line); border-radius: 8px; font-size: 12.5px; color: var(--ink2); background: var(--bg); }
+.pv.full .pv-bar { margin: 0; border-radius: 0; border-width: 0 0 1px; }
+.pv-bar b { color: var(--ink); }
+.pv-bar .sp { flex: 1; }
+.pv-bar .btn { min-height: 28px; padding: 3px 10px; font-size: 12.5px; }
+.pv-frame { background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; }
+.pv.full .pv-frame { border: 0; border-radius: 0; background: transparent; }
+.pv-chat { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg); }
+.pv.full .pv-chat { margin: 0; border-radius: 0; border-width: 1px 0 0; position: sticky; bottom: 0; }
+.pv-chat .who { font-size: 12px; color: var(--ink2); margin-bottom: 4px; }
+.pv-chat .ask { font-weight: 600; margin-bottom: 8px; }
+.pv-chat form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pv-chat input[type="text"], .pv-chat input[type="date"] { flex: 1 1 260px; min-width: 0; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 36px; }
+.pv-chat label { font-size: 12.5px; color: var(--ink2); display: inline-flex; gap: 6px; align-items: center; }
+.pv-told { margin-top: 10px; font-size: 12px; color: var(--ink2); }
+.pv-told summary { cursor: pointer; }
+.pv-told pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: var(--bg2); padding: 8px 10px; border-radius: 8px; margin: 6px 0 0; color: var(--ink); }

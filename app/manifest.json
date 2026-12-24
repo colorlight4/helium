@@ -1,0 +1,64 @@
+{
+  "manifest_version": "0.3",
+  "name": "ux-debt-tool",
+  "display_name": "UX debt tool (research preview)",
+  "version": "0.1.0",
+  "description": "Capture what you noticed in a product, name it as UX debt, find who decides, and keep track. Cards and inventory appear in the chat.",
+  "long_description": "A research preview that follows a process model for UX debt (model 0.9, draft). You say what you noticed in the chat. The assistant writes it on a card in your words and asks one question at a time. Sorting a finding and picking an option are done by you, with buttons on the card: the assistant cannot press them. Everything is stored in one file on this computer (folder ux-debt-tool in your home folder). What you say in the chat is processed by the AI service: describe people by role, not by name, and leave out anything confidential.",
+  "author": {
+    "name": "UX debt tool, research preview"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "open_inventory",
+      "description": "Open the UX debt inventory and show it in the chat."
+    },
+    {
+      "name": "capture_finding",
+      "description": "Write down one new finding in the person's own words."
+    },
+    {
+      "name": "write_on_card",
+      "description": "Write what the person said onto a card, in their own words."
+    },
+    {
+      "name": "take_back",
+      "description": "Remove a statement that was written by mistake."
+    },
+    {
+      "name": "set_look_again",
+      "description": "Write when the person wants to look at a debt item again."
+    },
+    {
+      "name": "show_card",
+      "description": "Show one card in the chat without changing anything."
+    }
+  ],
+  "keywords": [
+    "ux debt",
+    "design",
+    "research preview"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

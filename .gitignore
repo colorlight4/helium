@@ -1,0 +1,19 @@
+# installed
+node_modules/
+
+# built (npm run build, npm test, npm run pack, npm run shots)
+app/dist/
+app/bundle/
+app/shots/
+app/test/host/host.bundle.js
+*.mcpb
+
+# an inventory from real use never belongs here
+inventory.json
+backups/
+.card-key
+
+# local
+.DS_Store
+CLAUDE.local.md
+.claude/settings.local.json
