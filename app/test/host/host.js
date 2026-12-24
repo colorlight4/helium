@@ -8,6 +8,15 @@ const hostStyles = (theme) =>
     ? { "--color-background-primary": "#22201e", "--color-background-secondary": "#2b2927", "--color-text-primary": "#f3efe8", "--color-text-secondary": "#b9b2a6", "--color-border-primary": "#6a655d", "--color-border-secondary": "#45413c", "--font-sans": "Georgia, serif" }
     : { "--color-background-primary": "#fffdf8", "--color-background-secondary": "#f3efe6", "--color-text-primary": "#201d18", "--color-text-secondary": "#655f55", "--color-border-primary": "#b3ab9c", "--color-border-secondary": "#ddd6c8", "--font-sans": "Georgia, serif" };
 
+// The test asks through a card's frame whether all its calls are answered. Messages between two windows keep
+// their order, so when the reply arrives there, the card has taken every answer sent before it.
+window.addEventListener("message", async (e) => {
+  if (e.data !== "test: all answered?") return;
+  const card = window.host.cards.find((c) => c.frame.contentWindow === e.source);
+  while (card.running.size) await Promise.allSettled(card.running);
+  setTimeout(() => e.source.postMessage("test: all answered", "*")); // after the bridge has sent the last answer
+});
+
 window.host = {
   cards: [],
   contexts: [],
@@ -35,13 +44,15 @@ window.host = {
 
     const context = { theme: this.theme, displayMode: "inline", availableDisplayModes: ["inline", "fullscreen"], platform: "desktop", styles: { variables: hostStyles(this.theme) } };
     const bridge = new AppBridge(null, { name: "Test host", version: "0.1.0" }, { serverTools: {}, updateModelContext: { text: {} }, logging: {} }, { hostContext: context });
-    const card = { name, frame, bridge, context, ready: false, sizes: [] };
+    const card = { name, frame, bridge, context, ready: false, sizes: [], running: new Set() };
     bridge.oncalltool = async (params) => {
       const called = tools.find((t) => t.name === params.name);
       const allowed = called && (!called._meta?.ui?.visibility || called._meta.ui.visibility.includes("app"));
       this.calls.push({ name: params.name, allowed });
       if (!allowed) throw new Error(`host: ${params.name} is not callable by the card`);
-      return window.__mcp("tools/call", params);
+      const answer = window.__mcp("tools/call", params);
+      card.running.add(answer);
+      return answer.finally(() => card.running.delete(answer));
     };
     bridge.onupdatemodelcontext = async (params) => {
       this.contexts.push(params);

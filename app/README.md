@@ -61,6 +61,9 @@ twice in `view/main-mcp.js`. The build stops when they disagree.
 `UXDEBT_SERVER=/path/to/server/index.js node --test test/protocol.test.mjs` runs the server checks against an
 unpacked copy of the bundle.
 
+`SLOW_CARD_MS=600 npm run test:view` holds back every answer to the card by 600 ms, to repeat the card checks as
+on a slow computer.
+
 ## Data
 
 The inventory is `~/ux-debt-tool/inventory.json` (`UXDEBT_DATA_DIR` changes the folder). It is read before
